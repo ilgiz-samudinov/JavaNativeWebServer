@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукт</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .product-info div {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .product-info strong {
+            color: #555;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .actions a.back {
+            background-color: #6c757d;
+        }
+
+        .actions a.back:hover {
+            background-color: #5a6268;
+        }
+
+        .actions a.edit {
+            background-color: #007bff;
+        }
+
+        .actions a.edit:hover {
+            background-color: #0069d9;
+        }
+
+        .actions a.delete {
+            background-color: #dc3545;
+        }
+
+        .actions a.delete:hover {
+            background-color: #c82333;
+        }
+
+        @media (max-width: 500px) {
+            .actions a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Продукт</h1>
+
+        <div class="product-info">
+            <div><strong>ID:</strong> {{id}}</div>
+            <div><strong>Название:</strong> {{title}}</div>
+            <div><strong>Описание:</strong> {{description}}</div>
+            <div><strong>Цена:</strong> {{price}}</div>
+        </div>
+
+        <div class="actions">
+            <a href="/api/products" class="back">Назад к списку</a>
+            <a href="/api/products/update?id={{id}}" class="edit">Редактировать</a>
+            <a href="/api/products/delete?id={{id}}" class="delete">Удалить</a>
+        </div>
+    </div>
+</body>
+</html>

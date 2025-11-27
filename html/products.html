@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продукты</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d0e6ff;
+        }
+
+        .auth-buttons a {
+            margin-left: 10px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .auth-buttons a:hover {
+            background-color: #218838;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Заголовок и кнопка */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            color: #333;
+        }
+
+        .btn-create {
+            background-color: #28a745;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-create:hover {
+            background-color: #218838;
+        }
+
+        /* Сетка продуктов */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Карточки продукта */
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        /* Действия */
+        .actions a,
+        .actions button.cart-btn {
+            text-decoration: none;
+            margin-right: 10px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            transition: background 0.2s;
+        }
+
+        .actions a.edit {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .actions a.edit:hover {
+            background-color: #0069d9;
+        }
+
+        .actions a.delete {
+            background-color: #dc3545;
+            color: #fff;
+        }
+
+        .actions a.delete:hover {
+            background-color: #c82333;
+        }
+
+        .actions a.view {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+
+        .actions a.view:hover {
+            background-color: #138496;
+        }
+
+        .actions a.cart,
+        .actions button.cart-btn {
+            background-color: #ffc107;
+            color: #212529;
+            border: none;
+            cursor: pointer;
+        }
+
+        .actions a.cart:hover,
+        .actions button.cart-btn:hover {
+            background-color: #e0a800;
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-create {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Магазин</div>
+        <nav>
+            <a href="/">Товары</a>
+            <a href="/api/carts">Корзинка</a>     
+            <a href="/api/orders">Заказы</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="/login">Войти</a>
+            <a href="/register">Регистрация</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1>Продукты</h1>
+            <a href="/api/products/create" class="btn-create">+ Добавить продукт</a>
+        </div>
+
+        <div class="products-grid">
+            {{products}}
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 Магазин. Все права защищены.
+    </div>
+</body>
+</html>

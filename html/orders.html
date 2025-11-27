@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы пользователя</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d0e6ff;
+        }
+
+        .auth-buttons a {
+            margin-left: 10px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .auth-buttons a:hover {
+            background-color: #218838;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .card p {
+            margin: 5px 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+
+        .actions a.view {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            background-color: #17a2b8;
+            color: #fff;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .actions a.view:hover {
+            background-color: #138496;
+        }
+
+        .empty {
+            color: gray;
+            font-style: italic;
+            padding: 20px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Магазин</div>
+    <nav>
+        <a href="/">Товары</a>
+        <a href="/api/carts">Корзинка</a>     
+        <a href="/api/orders">Заказы</a>
+        <a href="/profile">Профиль</a>
+    </nav>
+    <div class="auth-buttons">
+        <a href="/login">Войти</a>
+        <a href="/register">Регистрация</a>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Заказы пользователя </h2>
+
+    <div class="orders-grid">
+        {{orders}}
+    </div>
+</div>
+
+</body>
+</html>

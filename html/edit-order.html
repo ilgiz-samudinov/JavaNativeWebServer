@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Order</title>
+</head>
+<body>
+    <h1>Edit Order #{{id}}</h1>
+    <form method="post" action="/orders/update">
+        <input type="hidden" name="id" value="{{id}}">
+        <label for="status">Status:</label>
+        <select name="orderStatus" id="status">
+            <option value="NEW" {{NEW_SELECTED}}>NEW</option>
+            <option value="PROCESSING" {{PROCESSING_SELECTED}}>PROCESSING</option>
+            <option value="COMPLETED" {{COMPLETED_SELECTED}}>COMPLETED</option>
+            <option value="CANCELLED" {{CANCELLED_SELECTED}}>CANCELLED</option>
+        </select>
+        <br><br>
+
+        <h2>Items</h2>
+        <ul>
+            {{items}}
+        </ul>
+        <p>To change quantity or remove an item, submit the changes below:</p>
+
+        <label for="productId">Product ID:</label>
+        <input type="number" name="productId" id="productId" required>
+        <label for="quantity">Quantity:</label>
+        <input type="number" name="quantity" id="quantity" required>
+        <button type="submit">Update Item</button>
+    </form>
+    <br>
+    <a href="/orders/view?id={{id}}">Back to Order</a> |
+    <a href="/orders">Back to Orders</a>
+</body>
+</html>
